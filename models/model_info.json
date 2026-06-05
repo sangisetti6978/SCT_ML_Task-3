@@ -1,0 +1,16 @@
+{
+    "accuracy": 0.625,
+    "img_size": 64,
+    "n_components": 100,
+    "kernel": "rbf",
+    "C": 10,
+    "classes": [
+        "Cat",
+        "Dog"
+    ],
+    "train_size": 800,
+    "test_size": 200,
+    "total_images": 1000,
+    "variance_kept": 83.871826171875,
+    "timestamp": "2026-06-06 00:48:13"
+}
