@@ -30,7 +30,6 @@ except Exception as e:
     st.error(f"Error: {e}")
 
 st.title("🐾 Cat vs Dog Classifier")
-st.markdown("#### SkillCraft Technology Internship — Task 03")
 st.markdown("---")
 
 tab1, tab2, tab3, tab4 = st.tabs([
@@ -60,16 +59,21 @@ with tab1:
         with col2:
             st.subheader("Result")
 
-            # Process image
-            img = image.resize((64,64))
-            img = img.convert('RGB')
+            # Process image exactly like training
+            # Convert PIL image to CV2 BGR format
+            img_array = cv2.cvtColor(
+                np.array(image.convert('RGB')), 
+                cv2.COLOR_RGB2BGR)
             
-            # Convert RGB to BGR to match training data (trained with cv2)
-            img_bgr = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
-            img_array = img_bgr.flatten()
-            img_norm = img_array.astype('float32') / 255.0
+            # Resize using cv2 (same method as training)
+            img_resized = cv2.resize(
+                img_array, 
+                (64, 64))
+            
+            # Flatten and normalize (same as training)
+            img_flat = img_resized.reshape(-1).astype('float32') / 255.0
             img_pca = pca.transform(
-                img_norm.reshape(1,-1))
+                img_flat.reshape(1,-1))
 
             # Predict
             prediction = svm_model.predict(
@@ -91,11 +95,7 @@ with tab1:
                 "Confidence",
                 f"{confidence:.1f}%")
 
-            col_a, col_b = st.columns(2)
-            col_a.metric(
-                "🐱 Cat",
-                f"{probability[0]*100:.1f}%")
-            col_b.metric(
+            st.metric(
                 "🐶 Dog",
                 f"{probability[1]*100:.1f}%")
 
